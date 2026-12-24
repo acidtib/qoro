@@ -1,0 +1,12 @@
+[Unit]
+Description=Qoro - OpenCode Go compatibility proxy for Qoder Desktop
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/qoro
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

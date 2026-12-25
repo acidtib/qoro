@@ -2,6 +2,8 @@
 
 Qoro is a local Rust proxy that lets Qoder Desktop use your OpenCode Go subscription. It adds the stable session header Go expects for each conversation, forwards your requests and API key, and streams replies back to Qoder.
 
+![Qoder Desktop sends requests through Qoro on localhost to OpenCode Go, which streams replies back through Qoro.](docs/request-flow.svg)
+
 Tested with OpenCode Go in Qoder Desktop using Agent Teams.
 
 ## Set up Qoder

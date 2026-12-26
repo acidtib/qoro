@@ -6,13 +6,26 @@ Qoro is a local Rust proxy that lets Qoder Desktop use your OpenCode Go subscrip
 
 Tested with OpenCode Go in Qoder Desktop using Agent Teams.
 
+## Build and install
+
+Build the release binary with stable Rust (1.85+) and Cargo, then install it into `~/.local/bin`:
+
+```bash
+cargo build --release --locked
+mkdir -p ~/.local/bin
+install -m755 target/release/qoro ~/.local/bin/qoro
+```
+
+Ensure `~/.local/bin` is in your `PATH` to run `qoro` from any directory. If you prefer Cargo's bin directory (`~/.cargo/bin`), run `cargo install --path . --locked` instead.
+
+You can also run `./target/release/qoro` directly from the repository without installing it.
+
 ## Set up Qoder
 
-1. From the Qoro repository, build and start Qoro with stable Rust and Cargo:
+1. Start Qoro:
 
    ```bash
-   cargo build --release --locked
-   ./target/release/qoro
+   qoro
    ```
 
 2. In another terminal, list the available Go model IDs (`jq` extracts the IDs from the JSON response):
@@ -59,7 +72,7 @@ INFO request summary chat_requests=24 model_lookups=2 rejected_requests=1 upstre
 
 Request and error counts can overlap. A chat can fail upstream, and a stream can fail after the response headers arrive.
 
-For per-request logs, run `RUST_LOG=qoro=debug ./target/release/qoro`. To troubleshoot session headers, start Qoro with `PROXY_DIAGNOSTICS=true` to log header names and redacted session fingerprints.
+For per-request logs, run `RUST_LOG=qoro=debug qoro`. To troubleshoot session headers, start Qoro with `PROXY_DIAGNOSTICS=true` to log header names and redacted session fingerprints.
 
 ![Terminal output showing Qoro running with RUST_LOG=qoro=debug on 127.0.0.1:8787, forwarding /v1/models and a qodercli chat request with session_source=qoder_session_id.](docs/console.png)
 
@@ -82,6 +95,8 @@ Verified with Qoder Desktop `0.6.11` (`qodercli 1.2.3`):
 | `502 upstream_unreachable` or `504 upstream_timeout` | Check access to `opencode.ai`. Qoro does not use HTTP proxies from the environment. |
 
 ## Run as a systemd user service
+
+The included unit runs `~/.local/bin/qoro`. After building, install the binary (if not already installed) and enable the service:
 
 ```bash
 install -Dm755 target/release/qoro ~/.local/bin/qoro

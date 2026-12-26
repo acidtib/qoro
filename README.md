@@ -2,7 +2,7 @@
 
 Qoro is a local Rust proxy that lets Qoder Desktop use your OpenCode Go subscription. It adds the stable session header Go expects for each conversation, forwards your requests and API key, and streams replies back to Qoder.
 
-![Qoder Desktop sends requests through Qoro on localhost to OpenCode Go, which streams replies back through Qoro.](docs/request-flow.svg)
+![Direct requests to OpenCode Go fail with 400 MissingSessionID. With Qoro on 127.0.0.1:8787, Qoder sends Session-Id, Qoro adds x-opencode-session, and OpenCode Go streams the reply back.](docs/session-flow.jpg)
 
 Tested with OpenCode Go in Qoder Desktop using Agent Teams.
 
@@ -60,6 +60,8 @@ INFO request summary chat_requests=24 model_lookups=2 rejected_requests=1 upstre
 Request and error counts can overlap. A chat can fail upstream, and a stream can fail after the response headers arrive.
 
 For per-request logs, run `RUST_LOG=qoro=debug ./target/release/qoro`. To troubleshoot session headers, start Qoro with `PROXY_DIAGNOSTICS=true` to log header names and redacted session fingerprints.
+
+![Terminal output showing Qoro running with RUST_LOG=qoro=debug on 127.0.0.1:8787, forwarding /v1/models and a qodercli chat request with session_source=qoder_session_id.](docs/console.png)
 
 ## Session handling
 
